@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WA Construction - Worker Application</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f4f7;margin:0;padding:20px;color:#1d2935}
+.container{max-width:550px;margin:auto;background:white;padding:24px;border-radius:12px}
+h1{color:#10243a;text-align:center}
+p{text-align:center;color:#657383}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;background:#10243a;color:white;border:0;border-radius:6px;margin-top:22px;font-size:17px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>WA CONSTRUCTION</h1>
+<p>ONLINE WORKER APPLICATION FORM</p>
+
+<form id="applicationForm">
+<label>Complete Name</label>
+<input name="name" required>
+
+<label>Contact Number</label>
+<input name="phone" type="tel" required>
+
+<label>Address</label>
+<textarea name="address" required></textarea>
+
+<label>Position Applying For</label>
+<select name="position" required>
+<option value="">Select Position</option>
+<option>Mason</option>
+<option>Carpenter</option>
+<option>Laborer</option>
+<option>Steelman</option>
+<option>Painter</option>
+<option>Electrician</option>
+<option>Plumber</option>
+<option>Leadman</option>
+<option>Other</option>
+</select>
+
+<label>Work Experience</label>
+<textarea name="experience" placeholder="Describe your work experience"></textarea>
+
+<label>Other Information</label>
+<textarea name="other"></textarea>
+
+<button type="submit">SUBMIT APPLICATION</button>
+<p id="message"></p>
+</form>
+</div>
+</body>
+</html>
