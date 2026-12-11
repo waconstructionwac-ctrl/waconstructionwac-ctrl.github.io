@@ -1,0 +1,24 @@
+WA CONSTRUCTION WORKER APP — STARTER PACKAGE
+
+Files:
+- index.html: Worker application form (visual form only; submission is not connected yet)
+- admin.html: Admin dashboard placeholder
+- manifest.json and service-worker.js: basic PWA install support
+- SETUP.txt: this guide
+
+HOW TO PUT FILES ON GITHUB (Android):
+1. Open your repository: https://github.com/waconstructionwac-ctrl/waconstructionwac-ctrl.github.io
+2. Add/upload these files to the repository root. If index.html already exists, BACK IT UP first and do not overwrite your homepage without reviewing it.
+3. Commit changes, then wait a little and open your GitHub Pages website.
+
+IMPORTANT NEXT STEP — CONNECT ONLINE DATABASE:
+To securely make applications available across devices and enable the Admin dashboard, configure Firebase:
+- Create a Firebase project
+- Add a Web app and copy the Firebase web config
+- Enable Firestore Database and Authentication
+- Create an admin account
+- Configure restrictive Firestore security rules (public applicants can create records; only authenticated admin can read/update)
+This starter package does not yet save submissions online and does not have active admin authentication. Do not treat it as production-ready.
+
+PWA INSTALL:
+After hosted over HTTPS, open the site in Chrome Android, use the browser menu (⋮), then "Install app" or "Add to Home screen". This creates an app-like install; it is not a standalone APK file.
