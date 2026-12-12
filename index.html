@@ -1,29 +1,326 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WA Construction | Building with Integrity</title>
-<meta name="description" content="WA Construction provides general construction, manpower, site development, masonry, renovation, AutoCAD drafting and project coordination services in the Philippines.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WA Construction Official - Construction services, manpower deployment, labor contracts and project coordination in the Philippines.">
+<title>WA Construction Official | Building with Integrity</title>
+
 <style>
-:root{--navy:#10243a;--gold:#d7ad55;--ink:#1d2935;--muted:#657383;--paper:#f5f7fa}*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink);background:white}header{background:var(--navy);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-size:1.25rem;font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}nav a{color:white;text-decoration:none;margin:0 8px;font-size:.94rem}.hero{padding:86px 7%;background:linear-gradient(120deg,#10243a,#234665);color:white}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;max-width:760px;margin:0 0 18px}.hero p{max-width:650px;color:#e2e9f0;font-size:1.1rem}.btn{display:inline-block;background:var(--gold);color:#15283a;text-decoration:none;padding:12px 20px;border-radius:5px;font-weight:bold;margin-top:12px}section{padding:58px 7%}.eyebrow{color:#a77b28;text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:bold}h2{color:var(--navy);font-size:2rem;margin:6px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{background:var(--paper);padding:22px;border-radius:8px;border-top:3px solid var(--gold)}.card h3{margin:0 0 8px;color:var(--navy)}.soft{background:var(--paper)}.contact{background:var(--navy);color:white}.contact h2{color:white}.contact a{color:#f2d48f}.muted{color:var(--muted)}footer{background:#0b1928;color:#cbd5df;padding:20px 7%;font-size:.9rem}@media(max-width:600px){nav{width:100%}nav a{display:inline-block;margin:5px 8px 5px 0}.hero{padding:60px 7%}}
+:root {
+  --navy:#10243a;
+  --orange:#ef8b24;
+  --white:#ffffff;
+  --light:#f4f6f8;
+  --ink:#243343;
+  --muted:#667586;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  line-height:1.6;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:900;
+}
+
+.brand span { color:var(--orange); }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+}
+
+nav a:hover { color:var(--orange); }
+
+.hero {
+  background:linear-gradient(120deg,#10243a,#234665);
+  color:white;
+  padding:90px 7%;
+}
+
+.hero-content {
+  max-width:1100px;
+  margin:auto;
+}
+
+.eyebrow {
+  color:var(--orange);
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(35px,6vw,58px);
+  line-height:1.12;
+  max-width:750px;
+  margin:15px 0;
+}
+
+.hero p {
+  max-width:650px;
+  color:#e0e8ef;
+  font-size:18px;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 22px;
+  margin:12px 10px 0 0;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+  background:var(--orange);
+  color:var(--navy);
+}
+
+.btn.secondary {
+  background:transparent;
+  border:2px solid white;
+  color:white;
+}
+
+section { padding:65px 7%; }
+
+.container {
+  max-width:1100px;
+  margin:auto;
+}
+
+h2 {
+  color:var(--navy);
+  font-size:32px;
+  margin:8px 0 18px;
+}
+
+.soft { background:var(--light); }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:white;
+  padding:23px;
+  border-radius:9px;
+  border-top:4px solid var(--orange);
+  box-shadow:0 4px 15px #10243a12;
+}
+
+.card h3 { color:var(--navy); }
+
+.apply-section {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+}
+
+.apply-section h2 { color:white; }
+
+.apply-section p {
+  max-width:650px;
+  margin:10px auto;
+  color:#e1e8ef;
+}
+
+.contact-box {
+  background:white;
+  padding:22px;
+  border-radius:8px;
+  border-left:5px solid var(--orange);
+}
+
+.contact-box a { color:var(--navy); }
+
+footer {
+  background:#0b1928;
+  color:#d5dee7;
+  text-align:center;
+  padding:25px 15px;
+  font-size:14px;
+}
+
+footer a {
+  color:var(--orange);
+  text-decoration:none;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav { gap:12px; }
+  .hero { padding:65px 7%; }
+}
 </style>
 </head>
+
 <body>
-<header><div class="brand">WA <span>CONSTRUCTION</span></div><nav><a href="#about">About</a><a href="#services">Services</a><a href="#values">Our Values</a><a href="#contact">Contact</a></nav></header>
+
+<header>
+  <div class="brand">WA <span>CONSTRUCTION</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="apply.html">Worker Application</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
 <main>
-<div class="hero"><div class="eyebrow">Construction • Manpower • Drafting</div><h1>Building with integrity. Delivering with quality.</h1><p>WA Construction provides construction and manpower support, project coordination, and drafting services with a commitment to safety, workmanship, and accountability.</p><a class="btn" href="#contact">Contact WA Construction</a></div>
-<section id="about"><div class="eyebrow">Who we are</div><h2>About WA Construction</h2><p>WA Construction is a construction services and manpower support business based in Daraga, Albay, Philippines. We aim to support clients and project partners through dependable workmanship, organized coordination, and clear communication.</p></section>
-<section id="services" class="soft"><div class="eyebrow">What we do</div><h2>Our Services</h2><div class="grid">
-<div class="card"><h3>General Construction</h3><p>Construction works, repair, renovation, and site-related project support.</p></div>
-<div class="card"><h3>Site Development</h3><p>Site preparation and related groundwork coordination.</p></div>
-<div class="card"><h3>Masonry & Plastering</h3><p>Masonry, plastering, and other skilled labor work scopes.</p></div>
-<div class="card"><h3>Manpower Deployment</h3><p>Construction manpower sourcing, deployment, and coordination.</p></div>
-<div class="card"><h3>Pakyaw / Labor-Only Works</h3><p>Labor proposals and work-scope coordination for construction projects.</p></div>
-<div class="card"><h3>AutoCAD Drafting</h3><p>Construction and structural drafting support.</p></div>
-<div class="card"><h3>Project Coordination</h3><p>Coordination between clients, contractors, and project teams.</p></div>
-</div></section>
-<section id="values"><div class="eyebrow">Our commitment</div><h2>Mission & Values</h2><div class="grid"><div class="card"><h3>Our Mission</h3><p>To provide reliable construction services and manpower support through quality work, safe practices, and responsible project coordination.</p></div><div class="card"><h3>Our Vision</h3><p>To build lasting partnerships and be a trusted construction services provider.</p></div><div class="card"><h3>Our Values</h3><p>Integrity, quality, safety, accountability, teamwork, and client focus guide our work.</p></div></div></section>
-<section class="soft"><div class="eyebrow">Work with us</div><h2>Let’s discuss your project.</h2><p class="muted">Send us your project details or inquiry. We will coordinate with you regarding the scope and requirements.</p></section>
-<section id="contact" class="contact"><div class="eyebrow">Get in touch</div><h2>Contact WA Construction</h2><p><strong>Owner / Proprietor:</strong> Wilmer Barquilla</p><p><strong>Business Address:</strong> Daraga, Albay, Philippines</p><p><strong>Phone:</strong> <a href="tel:09499148205">09499148205</a></p><p><strong>Email:</strong> <a href="mailto:waconstructionwac@gmail.com">waconstructionwac@gmail.com</a></p></section>
-</main><footer>© WA Construction. All rights reserved.</footer>
-</body></html>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Construction • Manpower • Project Support</div>
+    <h1>Building with Integrity. Delivering with Quality.</h1>
+    <p>
+      WA Construction provides dependable construction services,
+      manpower deployment, labor-only contracts, and project
+      coordination throughout the Philippines.
+    </p>
+    <a class="btn" href="#contact">CONTACT US</a>
+    <a class="btn secondary" href="apply.html">APPLY AS WORKER</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="eyebrow">Who We Are</div>
+    <h2>About WA Construction</h2>
+    <p>
+      WA Construction is a construction services and manpower
+      support business based in Daraga, Albay, Philippines.
+      We are committed to quality workmanship, responsible
+      coordination, safety, and professional service.
+    </p>
+    <p>
+      Our goal is to build lasting partnerships with clients,
+      contractors, project owners, and skilled workers.
+    </p>
+  </div>
+</section>
+
+<section class="soft" id="services">
+  <div class="container">
+    <div class="eyebrow">What We Do</div>
+    <h2>Our Services</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>General Construction</h3>
+        <p>Construction works, renovation, repairs, and project support.</p>
+      </div>
+
+      <div class="card">
+        <h3>Manpower Deployment</h3>
+        <p>Skilled and general construction manpower coordination.</p>
+      </div>
+
+      <div class="card">
+        <h3>Labor-Only Contracts</h3>
+        <p>Pakyaw arrangements, labor quotations, and project-based work.</p>
+      </div>
+
+      <div class="card">
+        <h3>Masonry & Plastering</h3>
+        <p>Masonry, plastering, concrete, and related construction works.</p>
+      </div>
+
+      <div class="card">
+        <h3>Site Development</h3>
+        <p>Site preparation, excavation, and groundwork coordination.</p>
+      </div>
+
+      <div class="card">
+        <h3>AutoCAD Drafting</h3>
+        <p>Construction drawings and technical drafting support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="apply-section">
+  <div class="container">
+    <div class="eyebrow">Join Our Team</div>
+    <h2>Looking for Construction Work?</h2>
+    <p>
+      We welcome skilled workers and applicants interested
+      in joining our construction projects.
+      Submit your information through our online application form.
+    </p>
+    <a class="btn" href="apply.html">SUBMIT WORKER APPLICATION</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Contact WA Construction</h2>
+
+    <div class="grid">
+      <div class="contact-box">
+        <strong>Owner / Proprietor</strong>
+        <p>Wilmer Barquilla</p>
+      </div>
+
+      <div class="contact-box">
+        <strong>Business Address</strong>
+        <p>Daraga, Albay, Philippines</p>
+      </div>
+
+      <div class="contact-box">
+        <strong>Phone / Viber</strong>
+        <p><a href="tel:09499148205">0949 914 8205</a></p>
+      </div>
+
+      <div class="contact-box">
+        <strong>Email</strong>
+        <p><a href="mailto:waconstructionwac@gmail.com">waconstructionwac@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 WA Construction Official. All Rights Reserved.</p>
+  <p>Building with Integrity. Delivering with Quality.</p>
+  <a href="admin.html">Admin Access</a>
+</footer>
+
+</body>
+</html>
