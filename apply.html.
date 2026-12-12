@@ -51,7 +51,7 @@ button{width:100%;padding:14px;background:#10243a;color:white;border:0;border-ra
 
 <button type="submit">SUBMIT APPLICATION</button>
 <p id="message"></p>
-<form id="applicationForm">
+</form>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {
