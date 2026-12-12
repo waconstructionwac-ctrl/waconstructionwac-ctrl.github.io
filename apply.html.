@@ -52,6 +52,52 @@ button{width:100%;padding:14px;background:#10243a;color:white;border:0;border-ra
 <button type="submit">SUBMIT APPLICATION</button>
 <p id="message"></p>
 </form>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBl1ah8H0mRfxzwlce0N8CAYzwz816X-sk",
+  authDomain: "wa-construction-official.firebaseapp.com",
+  projectId: "wa-construction-official",
+  storageBucket: "wa-construction-official.firebasestorage.app",
+  messagingSenderId: "95977856804",
+  appId: "1:95977856804:web:0cb8dd789dcf3b993e5db1",
+  measurementId: "G-F9CEQMRQ6V"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("applicationForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  try {
+    await addDoc(collection(db, "workerApplications"), {
+      ...data,
+      status: "pending",
+      submittedAt: serverTimestamp()
+    });
+
+    message.textContent = "Application submitted successfully!";
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Submission failed. Please try again.";
+  }
+});
+</script>
+
 </div>
 </body>
 </html> 
