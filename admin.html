@@ -1,7 +1,227 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2a"><title>WA Construction — Admin</title>
-<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f6f4;margin:0;color:#17251d}header{background:#123b2a;color:#fff;text-align:center;padding:22px}main{max-width:900px;margin:20px auto;padding:0 14px}.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0001}h1{margin:0;font-size:23px}h2{color:#123b2a}p{line-height:1.5}.note{font-size:13px;color:#59665e}a{color:#123b2a;font-weight:bold}</style></head>
-<body><header><h1>WA CONSTRUCTION</h1><p>Admin Dashboard</p></header><main><section class="card"><h2>Applicants</h2>
-<p>This admin page is a starter screen. Applicant records, admin sign-in, and approve/reject actions are not active until Firebase Authentication, Firestore, and security rules are configured.</p>
-<p><strong>Important:</strong> Do not publish admin credentials or private keys in GitHub files.</p>
-<p><a href="./index.html">← Worker Application Form</a></p><p class="note">See SETUP.txt for setup steps.</p></section></main></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>WA Construction | Admin Dashboard</title>
+<style>
+:root{
+  --navy:#10243a;
+  --orange:#ef8b24;
+  --light:#f4f6f8;
+  --ink:#243343;
+  --muted:#667586;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--ink);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{font-size:22px;font-weight:900}
+.brand span{color:var(--orange)}
+header small{color:#dce5ed}
+main{max-width:1150px;margin:30px auto;padding:0 16px}
+h1{color:var(--navy);font-size:27px}
+h2{color:var(--navy);font-size:19px}
+.muted{color:var(--muted);font-size:14px}
+.notice{
+  background:#fff5e9;
+  border-left:5px solid var(--orange);
+  padding:15px;
+  border-radius:7px;
+  margin:20px 0;
+  font-size:14px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+  margin:22px 0;
+}
+.stat{
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  border-top:4px solid var(--orange);
+  box-shadow:0 3px 14px #10243a10;
+}
+.stat strong{
+  display:block;
+  font-size:30px;
+  color:var(--navy);
+}
+.stat span{font-size:14px;color:var(--muted)}
+.panel{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 3px 14px #10243a10;
+  margin:20px 0;
+}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+input,select{
+  padding:12px;
+  border:1px solid #ccd5df;
+  border-radius:6px;
+  font:inherit;
+  min-width:180px;
+  flex:1;
+}
+.table-wrap{overflow-x:auto}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:600px;
+}
+th,td{
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid #e5e9ee;
+  font-size:14px;
+}
+th{background:#f4f6f8;color:var(--navy)}
+.empty{
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+}
+.button{
+  display:inline-block;
+  padding:11px 16px;
+  background:var(--orange);
+  color:var(--navy);
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column}
+  h1{font-size:23px}
+  .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">WA <span>CONSTRUCTION</span></div>
+    <small>Official Administration Portal</small>
+  </div>
+  <small>ADMIN DASHBOARD</small>
+</header>
+
+<main>
+  <h1>Applicant Management</h1>
+  <p class="muted">Manage worker applications and manpower records.</p>
+
+  <div class="notice">
+    <strong>System setup required:</strong>
+    This is the dashboard interface. Applicant database,
+    administrator login, and status updates are not yet connected.
+    No real applicant records are being displayed.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>—</strong>
+      <span>Total Applicants</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>Pending</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>Qualified</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>For Deployment</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>Rejected</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Worker Applications</h2>
+    <div class="filters">
+      <input type="search" placeholder="Search applicant..." disabled>
+      <select disabled>
+        <option>All Application Status</option>
+        <option>Pending</option>
+        <option>Qualified</option>
+        <option>For Deployment</option>
+        <option>Rejected</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Applicant Name</th>
+            <th>Position</th>
+            <th>Contact Number</th>
+            <th>Experience</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="empty">
+              No connected applicant records yet.<br>
+              Firebase database connection is required.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Manpower Management</h2>
+    <p class="muted">
+      Future module for worker profiles, skills, project assignments,
+      deployment records, and worker availability.
+    </p>
+  </section>
+
+  <p>
+    <a class="button" href="./index.html">← Back to Website</a>
+    <a class="button" href="./apply.html">View Application Form</a>
+  </p>
+</main>
+
+<footer>
+  © 2026 WA Construction Official. All Rights Reserved.
+</footer>
+</body>
+</html>
