@@ -6,273 +6,519 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243a">
 <title>WA Construction | Admin Dashboard</title>
+
 <style>
-:root{--navy:#10243a;--orange:#ef8b24;--light:#f4f6f8;--ink:#243343;--muted:#667586}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
-header{background:var(--navy);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.brand{font-size:22px;font-weight:900}.brand span{color:var(--orange)}
-main{max-width:1200px;margin:25px auto;padding:0 15px}
-h1,h2{color:var(--navy)}
-.panel,.stat{background:white;padding:20px;border-radius:10px;margin:18px 0;box-shadow:0 3px 14px #10243a10}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{border-top:4px solid var(--orange);margin:0}
-.stat strong{display:block;font-size:28px;color:var(--navy)}
-.stat span,.muted{color:var(--muted);font-size:13px}
-input,select,button{font:inherit;padding:12px;border:1px solid #ccd5df;border-radius:6px}
-input,select{width:100%;margin:6px 0}
-button{background:var(--orange);color:var(--navy);font-weight:bold;border:0;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.filters{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:15px 0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:750px}
-th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #e5e9ee;font-size:13px}
-th{background:#f4f6f8;color:var(--navy)}
-.status{min-width:145px}
-.notice{background:#fff5e9;border-left:5px solid var(--orange);padding:14px;margin:15px 0;border-radius:6px;font-size:14px}
-.hidden{display:none!important}
-#message{margin:12px 0;color:#a33;font-size:14px}
-#loginPanel{max-width:440px;margin:45px auto}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:600px){.filters{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+:root {
+  --navy:#10243a;
+  --orange:#ef8b24;
+  --light:#f4f6f8;
+  --white:#ffffff;
+  --ink:#243343;
+  --muted:#718096;
+  --border:#dfe5eb;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--ink);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px;
+  border-bottom:5px solid var(--orange);
+}
+.header-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand {font-size:22px;font-weight:bold}
+.brand span {color:var(--orange)}
+.container {
+  max-width:1200px;
+  margin:24px auto;
+  padding:0 16px;
+}
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 3px 14px #10243a12;
+  margin-bottom:18px;
+}
+h2 {color:var(--navy);margin-top:0}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  font-size:15px;
+  margin:6px 0 12px;
+}
+button {
+  border:0;
+  border-radius:7px;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:var(--orange);
+  color:white;
+}
+button:hover {opacity:.9}
+.secondary {background:var(--navy)}
+.danger {background:#b83232}
+.hidden {display:none!important}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+.stat {
+  background:white;
+  border-left:5px solid var(--orange);
+  border-radius:9px;
+  padding:17px;
+  box-shadow:0 2px 10px #10243a10;
+}
+.stat strong {
+  display:block;
+  color:var(--navy);
+  font-size:25px;
+  margin-top:7px;
+}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th,td {
+  padding:13px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:14px;
+}
+th {background:#f0f3f6;color:var(--navy)}
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#fff0db;
+  color:#91500a;
+  font-size:12px;
+  font-weight:bold;
+}
+.small {font-size:13px;color:var(--muted)}
+.error {color:#b83232;font-size:14px}
+.success {color:#18794e;font-size:14px}
+.modal {
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:20;
+  padding:15px;
+  overflow:auto;
+}
+.modal-box {
+  max-width:800px;
+  margin:25px auto;
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+}
+.modal-head {
+  background:var(--navy);
+  color:white;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-body {padding:22px}
+.bio-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.bio-item {
+  border-bottom:1px solid var(--border);
+  padding:9px 0;
+  overflow-wrap:anywhere;
+}
+.bio-item label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:5px;
+}
+.bio-item strong {font-size:14px}
+.modal-actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  padding:15px 22px 22px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media print {
+  body {background:white}
+  header,.no-print,.modal-head button,.modal-actions,footer {display:none!important}
+  .modal {position:static;background:white;padding:0;overflow:visible}
+  .modal-box {max-width:none;margin:0;box-shadow:none}
+  .modal-body {padding:0}
+  .card {box-shadow:none}
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div>
-  <div class="brand">WA <span>CONSTRUCTION</span></div>
-  <small>Official Administration Portal</small>
- </div>
- <div id="accountArea" class="hidden">
-  <span id="adminEmail"></span>
-  <button id="logoutBtn">Logout</button>
- </div>
+  <div class="header-inner">
+    <div class="brand">WA <span>CONSTRUCTION</span><br>
+      <small style="font-size:12px;font-weight:normal">ADMINISTRATION PORTAL</small>
+    </div>
+    <button id="logoutBtn" class="secondary hidden">Log out</button>
+  </div>
 </header>
 
-<main>
- <section id="loginPanel" class="panel">
-  <h1>Admin Login</h1>
-  <p class="muted">Sign in using your authorized administrator account.</p>
+<main class="container">
+
+<section id="loginSection" class="card">
+  <h2>Administrator Login</h2>
+  <p class="small">Authorized WA Construction administrators only.</p>
   <form id="loginForm">
-   <label>Email address</label>
-   <input id="email" type="email" required autocomplete="username">
-   <label>Password</label>
-   <input id="password" type="password" required autocomplete="current-password">
-   <button type="submit" id="loginBtn">Sign In</button>
+    <label>Email Address</label>
+    <input id="email" type="email" required placeholder="WA Construction Gmail">
+    <label>Password</label>
+    <input id="password" type="password" required placeholder="Your password">
+    <button type="submit">Sign In</button>
   </form>
-  <div id="message"></div>
- </section>
+  <p id="loginMessage" class="error"></p>
+</section>
 
- <section id="dashboard" class="hidden">
-  <h1>Applicant Management</h1>
-  <p class="muted">WA Construction Workers Database</p>
-  <div class="notice" id="notice">Loading applicant records...</div>
-
+<section id="dashboardSection" class="hidden">
   <div class="stats">
-   <div class="stat"><strong id="total">0</strong><span>Total Applicants</span></div>
-   <div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
-   <div class="stat"><strong id="qualified">0</strong><span>Qualified</span></div>
-   <div class="stat"><strong id="deployment">0</strong><span>For Deployment</span></div>
-   <div class="stat"><strong id="rejected">0</strong><span>Rejected</span></div>
+    <div class="stat">Total Applicants<strong id="totalCount">0</strong></div>
+    <div class="stat">Pending<strong id="pendingCount">0</strong></div>
+    <div class="stat">Qualified<strong id="qualifiedCount">0</strong></div>
+    <div class="stat">For Deployment<strong id="deploymentCount">0</strong></div>
+    <div class="stat">Rejected<strong id="rejectedCount">0</strong></div>
   </div>
 
-  <section class="panel">
-   <h2>Worker Applications</h2>
-   <div class="filters">
-    <input id="search" type="search" placeholder="Search name, position or contact...">
-    <select id="filter">
-     <option value="">All Statuses</option>
-     <option>Pending</option>
-     <option>Qualified</option>
-     <option>For Deployment</option>
-     <option>Rejected</option>
-    </select>
-   </div>
-   <div class="table-wrap">
-    <table>
-     <thead>
-      <tr>
-       <th>Applicant</th>
-       <th>Position</th>
-       <th>Contact</th>
-       <th>Experience</th>
-       <th>Date Applied</th>
-       <th>Status</th>
-      </tr>
-     </thead>
-     <tbody id="applicants">
-      <tr><td colspan="6">Loading...</td></tr>
-     </tbody>
-    </table>
-   </div>
-  </section>
-  <div class="actions">
-   <button onclick="loadApplications()">Refresh Records</button>
-   <button onclick="location.href='./apply.html'">Open Application Form</button>
-   <button onclick="location.href='./index.html'">Back to Website</button>
+  <div class="card">
+    <h2>Worker Applications</h2>
+    <div class="bio-grid">
+      <div>
+        <label>Search Applicant</label>
+        <input id="searchInput" placeholder="Search name, position or contact">
+      </div>
+      <div>
+        <label>Filter Status</label>
+        <select id="filterStatus">
+          <option value="">All Statuses</option>
+          <option>Pending</option>
+          <option>Qualified</option>
+          <option>For Deployment</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+    </div>
+    <p id="loadMessage" class="small"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Position</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="applicantRows">
+          <tr><td colspan="5">Loading applications...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
- </section>
+</section>
 </main>
+
+<div id="detailModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>WA CONSTRUCTION — APPLICANT BIO DATA</strong>
+      <button class="danger" onclick="closeDetails()">Close</button>
+    </div>
+    <div class="modal-body" id="bioContent"></div>
+    <div class="modal-actions no-print">
+      <button onclick="window.print()">Print Bio Data</button>
+      <button class="secondary" onclick="closeDetails()">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>WA Construction | Building with Commitment</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
- apiKey: "AIzaSyCBNaOvOhvZIzpz5F3O-juWyBHOM9hT34o",
- authDomain: "wa-construction-workers.firebaseapp.com",
- projectId: "wa-construction-workers",
- storageBucket: "wa-construction-workers.firebasestorage.app",
- messagingSenderId: "119559042789",
- appId: "1:119559042789:web:1f42dac9d58b736e26860c",
- measurementId: "G-7KLFTCETG1"
+  apiKey: "AIzaSyCBNaOvOhvZIzpz5F3O-juWyBHOM9hT34o",
+  authDomain: "wa-construction-workers.firebaseapp.com",
+  projectId: "wa-construction-workers",
+  storageBucket: "wa-construction-workers.firebasestorage.app",
+  messagingSenderId: "119559042789",
+  appId: "1:119559042789:web:1f42dac9d58b736e26860c",
+  measurementId: "G-7KLFTCETG1"
 };
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const tbody = document.getElementById("applicants");
-let records = [];
+const $ = id => document.getElementById(id);
+let applications = [];
+let currentUser = null;
 
-document.getElementById("loginForm").addEventListener("submit", async e => {
- e.preventDefault();
- message.textContent = "Signing in...";
- try {
-  await auth.signInWithEmailAndPassword(
-   document.getElementById("email").value.trim(),
-   document.getElementById("password").value
-  );
- } catch(err) {
-  message.textContent = "Login failed: " + err.message;
- }
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+
+function showLogin() {
+  $("loginSection").classList.remove("hidden");
+  $("dashboardSection").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+}
+
+function showDashboard() {
+  $("loginSection").classList.add("hidden");
+  $("dashboardSection").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginMessage").textContent = "Signing in...";
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("email").value.trim(),
+      $("password").value
+    );
+  } catch (error) {
+    $("loginMessage").textContent = error.message;
+  }
 });
+
+$("logoutBtn").addEventListener("click", () => auth.signOut());
 
 auth.onAuthStateChanged(async user => {
- if (!user) {
-  loginPanel.classList.remove("hidden");
-  dashboard.classList.add("hidden");
-  document.getElementById("accountArea").classList.add("hidden");
-  return;
- }
- try {
-  const adminDoc = await db.collection("admins").doc(user.uid).get();
-  if (!adminDoc.exists || adminDoc.data().active !== true) {
-   await auth.signOut();
-   message.textContent = "This account is not authorized as an active WA Construction administrator.";
-   return;
+  currentUser = user;
+  if (!user) {
+    showLogin();
+    return;
   }
-  loginPanel.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  document.getElementById("accountArea").classList.remove("hidden");
-  document.getElementById("adminEmail").textContent = user.email || "Administrator";
-  await loadApplications();
- } catch(err) {
-  message.textContent = "Administrator verification failed: " + err.message;
-  await auth.signOut();
- }
+
+  try {
+    const adminDoc = await db.collection("admins").doc(user.uid).get();
+
+    if (!adminDoc.exists || adminDoc.data().active !== true) {
+      await auth.signOut();
+      $("loginMessage").textContent =
+        "This account is not authorized as an active WA Construction administrator.";
+      return;
+    }
+
+    showDashboard();
+    await loadApplications();
+
+  } catch (error) {
+    $("loginMessage").textContent =
+      "Admin verification failed: " + error.message;
+    await auth.signOut();
+  }
 });
 
-document.getElementById("logoutBtn").addEventListener("click", () => auth.signOut());
-
 async function loadApplications() {
- const notice = document.getElementById("notice");
- notice.textContent = "Loading applicant records...";
- try {
-  const snap = await db.collection("workerApplications").get();
-  records = snap.docs.map(doc => ({id:doc.id,...doc.data()}));
-  records.sort((a,b) => {
-   const da = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate() : new Date(0);
-   const dbb = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate() : new Date(0);
-   return dbb-da;
-  });
-  updateCounts();
-  renderRecords();
-  notice.textContent = records.length + " application record(s) loaded.";
- } catch(err) {
-  notice.textContent = "Could not load records: " + err.message;
- }
+  $("loadMessage").textContent = "Loading worker applications...";
+  try {
+    const snapshot = await db.collection("workerApplications")
+      .orderBy("createdAt", "desc").get();
+
+    applications = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    $("loadMessage").textContent =
+      applications.length + " application(s) loaded.";
+    renderApplications();
+    updateCounts();
+
+  } catch (error) {
+    $("loadMessage").textContent =
+      "Unable to load applications: " + error.message;
+  }
 }
 
 function updateCounts() {
- const count = s => records.filter(r => (r.status || "Pending") === s).length;
- document.getElementById("total").textContent = records.length;
- document.getElementById("pending").textContent = count("Pending");
- document.getElementById("qualified").textContent = count("Qualified");
- document.getElementById("deployment").textContent = count("For Deployment");
- document.getElementById("rejected").textContent = count("Rejected");
+  $("totalCount").textContent = applications.length;
+  $("pendingCount").textContent =
+    applications.filter(a => a.status === "Pending").length;
+  $("qualifiedCount").textContent =
+    applications.filter(a => a.status === "Qualified").length;
+  $("deploymentCount").textContent =
+    applications.filter(a => a.status === "For Deployment").length;
+  $("rejectedCount").textContent =
+    applications.filter(a => a.status === "Rejected").length;
 }
 
-function renderRecords() {
- const q = document.getElementById("search").value.toLowerCase();
- const f = document.getElementById("filter").value;
- const filtered = records.filter(r => {
-  const name = (r.fullName || "").toLowerCase();
-  const position = (r.position || "").toLowerCase();
-  const contact = (r.contactNumber || "").toLowerCase();
-  return (!q || name.includes(q) || position.includes(q) || contact.includes(q))
-   && (!f || (r.status || "Pending") === f);
- });
- tbody.replaceChildren();
- if (!filtered.length) {
-  const tr = document.createElement("tr");
-  const td = document.createElement("td");
-  td.colSpan = 6;
-  td.textContent = "No applicant records found.";
-  tr.appendChild(td);
-  tbody.appendChild(tr);
-  return;
- }
- filtered.forEach(r => {
-  const tr = document.createElement("tr");
-  const date = r.createdAt && r.createdAt.toDate
-   ? r.createdAt.toDate().toLocaleDateString() : "—";
-  [r.fullName || "—",r.position || "—",r.contactNumber || "—",
-   r.yearsExperience || "—",date].forEach(value => {
-    const td = document.createElement("td");
-    td.textContent = value;
-    tr.appendChild(td);
+function renderApplications() {
+  const search = $("searchInput").value.toLowerCase().trim();
+  const filter = $("filterStatus").value;
+
+  const filtered = applications.filter(a => {
+    const text = [
+      a.fullName, a.position, a.contactNumber, a.address
+    ].join(" ").toLowerCase();
+
+    return text.includes(search) && (!filter || a.status === filter);
   });
-  const statusCell = document.createElement("td");
-  const select = document.createElement("select");
-  select.className = "status";
-  ["Pending","Qualified","For Deployment","Rejected"].forEach(s => {
-   const option = document.createElement("option");
-   option.value = s;
-   option.textContent = s;
-   select.appendChild(option);
-  });
-  select.value = r.status || "Pending";
-  select.addEventListener("change", () => updateStatus(r.id,select.value,select));
-  statusCell.appendChild(select);
-  tr.appendChild(statusCell);
-  tbody.appendChild(tr);
- });
+
+  if (!filtered.length) {
+    $("applicantRows").innerHTML =
+      '<tr><td colspan="5">No applications found.</td></tr>';
+    return;
+  }
+
+  $("applicantRows").innerHTML = filtered.map(a => `
+    <tr>
+      <td><strong>${safe(a.fullName || "No name")}</strong></td>
+      <td>${safe(a.position || "-")}</td>
+      <td>${safe(a.contactNumber || "-")}</td>
+      <td><span class="status">${safe(a.status || "Pending")}</span></td>
+      <td><button onclick="viewDetails('${safe(a.id)}')">View Full Bio</button></td>
+    </tr>
+  `).join("");
 }
 
-async function updateStatus(id,status,select) {
- select.disabled = true;
- try {
-  await db.collection("workerApplications").doc(id).update({
-   status:status,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  const item = records.find(r => r.id === id);
-  if(item) item.status = status;
-  updateCounts();
-  renderRecords();
-  document.getElementById("notice").textContent = "Applicant status updated.";
- } catch(err) {
-  document.getElementById("notice").textContent = "Status update failed: " + err.message;
-  select.disabled = false;
- }
+$("searchInput").addEventListener("input", renderApplications);
+$("filterStatus").addEventListener("change", renderApplications);
+
+function formatDate(value) {
+  if (!value) return "-";
+  if (value.toDate) return value.toDate().toLocaleString();
+  return safe(value);
 }
 
-document.getElementById("search").addEventListener("input",renderRecords);
-document.getElementById("filter").addEventListener("change",renderRecords);
+function bioItem(label, value) {
+  return `<div class="bio-item">
+    <label>${safe(label)}</label>
+    <strong>${safe(value || "-")}</strong>
+  </div>`;
+}
+
+window.viewDetails = function(id) {
+  const a = applications.find(item => item.id === id);
+  if (!a) return;
+
+  $("bioContent").innerHTML = `
+    <h2 style="border-bottom:3px solid #ef8b24;padding-bottom:10px">
+      ${safe(a.fullName || "Applicant")}
+    </h2>
+    <p class="small">Application Reference: ${safe(a.id)}</p>
+
+    <h3>Personal Information</h3>
+    <div class="bio-grid">
+      ${bioItem("Full Name", a.fullName)}
+      ${bioItem("Birth Date", a.birthDate)}
+      ${bioItem("Gender", a.gender)}
+      ${bioItem("Civil Status", a.civilStatus)}
+      ${bioItem("Email Address", a.email)}
+      ${bioItem("Contact Number", a.contactNumber)}
+      ${bioItem("Complete Address", a.address)}
+    </div>
+
+    <h3>Employment Information</h3>
+    <div class="bio-grid">
+      ${bioItem("Position Applied For", a.position)}
+      ${bioItem("Years of Experience", a.yearsExperience)}
+      ${bioItem("Expected Daily Rate", a.dailyRate)}
+      ${bioItem("Available Date", a.availableDate)}
+      ${bioItem("Previous Work Experience", a.workHistory)}
+      ${bioItem("Skills and Qualifications", a.skills)}
+    </div>
+
+    <h3>Emergency Contact</h3>
+    <div class="bio-grid">
+      ${bioItem("Contact Person", a.emergencyName)}
+      ${bioItem("Relationship", a.emergencyRelationship)}
+      ${bioItem("Emergency Number", a.emergencyNumber)}
+    </div>
+
+    <h3>Application Record</h3>
+    <div class="bio-grid">
+      ${bioItem("Application Status", a.status)}
+      ${bioItem("Date Submitted", formatDate(a.createdAt))}
+    </div>
+
+    <div class="no-print" style="margin-top:25px">
+      <label><strong>Update Application Status</strong></label>
+      <select id="newStatus">
+        ${["Pending","Qualified","For Deployment","Rejected"].map(s =>
+          `<option ${a.status === s ? "selected" : ""}>${s}</option>`
+        ).join("")}
+      </select>
+      <button onclick="updateStatus('${safe(a.id)}')">
+        Save New Status
+      </button>
+      <p id="statusMessage" class="small"></p>
+    </div>
+  `;
+
+  $("detailModal").classList.remove("hidden");
+};
+
+window.closeDetails = function() {
+  $("detailModal").classList.add("hidden");
+};
+
+window.updateStatus = async function(id) {
+  const status = $("newStatus").value;
+  $("statusMessage").textContent = "Saving...";
+  try {
+    await db.collection("workerApplications").doc(id).update({
+      status: status,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    const item = applications.find(a => a.id === id);
+    if (item) item.status = status;
+
+    updateCounts();
+    renderApplications();
+    $("statusMessage").textContent = "Application status updated successfully.";
+    $("statusMessage").className = "success";
+
+  } catch (error) {
+    $("statusMessage").textContent = "Update failed: " + error.message;
+    $("statusMessage").className = "error";
+  }
+};
 </script>
 </body>
 </html>
