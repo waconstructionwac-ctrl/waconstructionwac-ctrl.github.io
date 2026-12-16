@@ -4,242 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
 <title>WA Construction | Worker Application</title>
 <style>
-:root {
-  --navy:#10243a;
-  --orange:#ef8b24;
-  --light:#f4f6f8;
-  --ink:#243343;
-}
+:root{--navy:#10243a;--orange:#ef8b24;--light:#f4f6f8;--ink:#243343;--muted:#667586}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:var(--ink);
-  line-height:1.5;
-}
-header{
-  background:var(--navy);
-  color:white;
-  padding:22px 6%;
-}
-.brand{font-size:23px;font-weight:900}
-.brand span{color:var(--orange)}
-header p{margin:5px 0 0;color:#dce5ed}
-main{max-width:850px;margin:35px auto;padding:0 16px}
-.panel{
-  background:white;
-  padding:25px;
-  border-radius:10px;
-  box-shadow:0 5px 20px #10243a12;
-}
+body{margin:0;background:var(--light);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 6%}
+.brand{font-size:23px;font-weight:900}.brand span{color:var(--orange)}
+header p{margin:6px 0 0;color:#dce5ed;font-size:13px}
+main{max-width:850px;margin:28px auto;padding:0 14px}
+.panel{background:white;padding:24px;border-radius:10px;box-shadow:0 3px 15px #10243a12;margin-bottom:20px}
 h1,h2{color:var(--navy)}
-h1{font-size:28px;margin-top:0}
-h2{
-  font-size:19px;
-  border-bottom:2px solid var(--orange);
-  padding-bottom:8px;
-  margin-top:28px;
-}
-.intro{color:#667586}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-.field{margin-bottom:14px}
-label{display:block;font-weight:bold;margin-bottom:6px}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd3dc;
-  border-radius:6px;
-  font:inherit;
-  background:white;
-}
+h1{font-size:25px}h2{font-size:18px;border-bottom:2px solid var(--orange);padding-bottom:9px}
+.intro,.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:13px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:6px;font:inherit;background:white}
 textarea{min-height:90px;resize:vertical}
-.note{
-  background:#fff5e9;
-  border-left:4px solid var(--orange);
-  padding:12px;
-  border-radius:5px;
-  font-size:14px;
-}
-button{
-  border:0;
-  background:var(--orange);
-  color:var(--navy);
-  padding:14px 22px;
-  border-radius:6px;
-  font-weight:bold;
-  font-size:16px;
-  width:100%;
-  margin-top:15px;
-}
+.full{grid-column:1/-1}
+button{width:100%;padding:15px;background:var(--orange);color:var(--navy);font-weight:900;border:0;border-radius:6px;font-size:15px;cursor:pointer}
 button:disabled{opacity:.6}
-#message{margin-top:15px;font-weight:bold}
-footer{text-align:center;padding:25px;color:#667586;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+.notice{padding:13px;background:#fff5e9;border-left:4px solid var(--orange);font-size:13px;line-height:1.5}
+#result{margin-top:15px;padding:12px;border-radius:6px;display:none;font-size:14px}
+.success{background:#e8f6ed;color:#176333}
+.error{background:#ffeded;color:#9b2020}
+a{color:var(--navy)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">WA <span>CONSTRUCTION</span></div>
-  <p>Official Worker Application Portal</p>
+ <div class="brand">WA <span>CONSTRUCTION</span></div>
+ <p>Official Worker Online Application Portal</p>
 </header>
 
 <main>
-<div class="panel">
-  <h1>Worker Application Form</h1>
-  <p class="intro">
-    Welcome! Please complete the information below.
-    All fields marked with * are required.
-  </p>
+<section class="panel">
+ <h1>Worker Application Form</h1>
+ <p class="intro">Welcome to WA Construction. Please complete this form accurately. Our team will review your application for possible employment and project deployment.</p>
+ <div class="notice">Please provide correct information. Submission does not guarantee employment or immediate deployment.</div>
+</section>
 
-  <div class="note">
-    APPLICATION PREVIEW: This form is not yet connected to
-    the secure application database. Do not enter real personal
-    information or upload identification documents yet.
+<form id="applicationForm">
+<section class="panel">
+ <h2>1. Personal Information</h2>
+ <div class="grid">
+  <div class="field full">
+   <label>Complete Name *</label>
+   <input name="fullName" required maxlength="100" placeholder="First Name, Middle Name, Last Name">
   </div>
+  <div class="field">
+   <label>Date of Birth *</label>
+   <input name="birthDate" type="date" required>
+  </div>
+  <div class="field">
+   <label>Gender *</label>
+   <select name="gender" required>
+    <option value="">Select</option>
+    <option>Male</option><option>Female</option><option>Prefer not to say</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Civil Status</label>
+   <select name="civilStatus">
+    <option value="">Select</option>
+    <option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Contact Number *</label>
+   <input name="contactNumber" type="tel" required maxlength="20" placeholder="09XXXXXXXXX">
+  </div>
+  <div class="field">
+   <label>Email Address</label>
+   <input name="email" type="email" maxlength="100" placeholder="Optional">
+  </div>
+  <div class="field full">
+   <label>Complete Address *</label>
+   <textarea name="address" required maxlength="300" placeholder="House No., Barangay, City/Municipality, Province"></textarea>
+  </div>
+ </div>
+</section>
 
-  <form id="applicationForm">
-    <h2>1. Personal Information</h2>
-    <div class="grid">
-      <div class="field">
-        <label>Complete Name *</label>
-        <input name="fullName" required placeholder="First name, middle name, surname">
-      </div>
-      <div class="field">
-        <label>Birth Date *</label>
-        <input type="date" name="birthDate" required>
-      </div>
-      <div class="field">
-        <label>Gender *</label>
-        <select name="gender" required>
-          <option value="">Select</option>
-          <option>Male</option>
-          <option>Female</option>
-          <option>Prefer not to say</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Civil Status</label>
-        <select name="civilStatus">
-          <option value="">Select</option>
-          <option>Single</option>
-          <option>Married</option>
-          <option>Widowed</option>
-          <option>Separated</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Contact Number *</label>
-        <input name="phone" type="tel" required placeholder="09XXXXXXXXX">
-      </div>
-      <div class="field">
-        <label>Email Address</label>
-        <input name="email" type="email" placeholder="your@email.com">
-      </div>
-    </div>
-    <div class="field">
-      <label>Complete Address *</label>
-      <textarea name="address" required placeholder="House number, street, barangay, city/province"></textarea>
-    </div>
+<section class="panel">
+ <h2>2. Employment Information</h2>
+ <div class="grid">
+  <div class="field">
+   <label>Position Applying For *</label>
+   <select name="position" required>
+    <option value="">Select Position</option>
+    <option>Foreman / Leadman</option>
+    <option>Mason</option>
+    <option>Carpenter</option>
+    <option>Steelman / Rebar Worker</option>
+    <option>Electrician</option>
+    <option>Plumber</option>
+    <option>Welder</option>
+    <option>Painter</option>
+    <option>Tile Setter</option>
+    <option>Heavy Equipment Operator</option>
+    <option>General Laborer</option>
+    <option>Other</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Years of Experience *</label>
+   <select name="yearsExperience" required>
+    <option value="">Select</option>
+    <option>Less than 1 year</option>
+    <option>1-2 years</option>
+    <option>3-5 years</option>
+    <option>6-10 years</option>
+    <option>More than 10 years</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Expected Daily Rate (₱)</label>
+   <input name="dailyRate" type="number" min="0" placeholder="Example: 800">
+  </div>
+  <div class="field">
+   <label>Available Start Date</label>
+   <input name="availableDate" type="date">
+  </div>
+  <div class="field full">
+   <label>Previous Work Experience</label>
+   <textarea name="workHistory" maxlength="1500" placeholder="Company, project, position and years worked"></textarea>
+  </div>
+  <div class="field full">
+   <label>Skills and Specialization</label>
+   <textarea name="skills" maxlength="1500" placeholder="Describe your construction skills and experience"></textarea>
+  </div>
+ </div>
+</section>
 
-    <h2>2. Job Application</h2>
-    <div class="grid">
-      <div class="field">
-        <label>Position Applying For *</label>
-        <select name="position" required>
-          <option value="">Select position</option>
-          <option>Foreman / Leadman</option>
-          <option>Mason</option>
-          <option>Carpenter</option>
-          <option>Steelman</option>
-          <option>Electrician</option>
-          <option>Plumber</option>
-          <option>Painter</option>
-          <option>Welder</option>
-          <option>Heavy Equipment Operator</option>
-          <option>General Laborer</option>
-          <option>Other Skilled Worker</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Years of Experience *</label>
-        <select name="experience" required>
-          <option value="">Select experience</option>
-          <option>No experience</option>
-          <option>Below 1 year</option>
-          <option>1–2 years</option>
-          <option>3–5 years</option>
-          <option>6–10 years</option>
-          <option>More than 10 years</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Expected Daily Rate (₱)</label>
-        <input type="number" name="dailyRate" min="0" placeholder="Example: 700">
-      </div>
-      <div class="field">
-        <label>Available to Start</label>
-        <input type="date" name="availableDate">
-      </div>
-    </div>
-    <div class="field">
-      <label>Previous Construction Projects / Work Experience</label>
-      <textarea name="workHistory" placeholder="Company, project, position and years worked"></textarea>
-    </div>
-    <div class="field">
-      <label>Skills and Specialization</label>
-      <textarea name="skills" placeholder="Describe your construction skills"></textarea>
-    </div>
+<section class="panel">
+ <h2>3. Emergency Contact</h2>
+ <div class="grid">
+  <div class="field">
+   <label>Contact Person</label>
+   <input name="emergencyName" maxlength="100">
+  </div>
+  <div class="field">
+   <label>Relationship</label>
+   <input name="emergencyRelationship" maxlength="50">
+  </div>
+  <div class="field full">
+   <label>Emergency Contact Number</label>
+   <input name="emergencyNumber" type="tel" maxlength="20">
+  </div>
+ </div>
+</section>
 
-    <h2>3. Emergency Contact</h2>
-    <div class="grid">
-      <div class="field">
-        <label>Contact Person</label>
-        <input name="emergencyName">
-      </div>
-      <div class="field">
-        <label>Relationship</label>
-        <input name="relationship" placeholder="Example: Spouse">
-      </div>
-      <div class="field">
-        <label>Emergency Contact Number</label>
-        <input name="emergencyPhone" type="tel">
-      </div>
-    </div>
+<section class="panel">
+ <h2>4. Declaration and Submission</h2>
+ <p class="muted">I certify that the information I provided is true and correct. I understand that WA Construction will use my information to evaluate my application and contact me regarding possible employment.</p>
+ <div class="field">
+  <label><input type="checkbox" id="consent" required style="width:auto"> I agree to the collection and processing of my application information for recruitment purposes.</label>
+ </div>
+ <div class="notice">Your application details will be submitted to the WA Construction database. Do not submit passwords or sensitive financial information.</div>
+ <br>
+ <button type="submit" id="submitBtn">SUBMIT APPLICATION</button>
+ <div id="result" role="status"></div>
+</section>
+</form>
 
-    <h2>4. Declaration</h2>
-    <div class="note">
-      I declare that the information I provide in this application
-      is true and correct to the best of my knowledge.
-    </div>
-    <div class="field">
-      <label>
-        <input type="checkbox" required style="width:auto">
-        I confirm that I have read the declaration.
-      </label>
-    </div>
-
-    <button type="submit">PREVIEW APPLICATION</button>
-    <p id="message" role="status"></p>
-  </form>
-</div>
+<p class="muted" style="text-align:center">© 2026 WA Construction Official</p>
+<p style="text-align:center"><a href="./index.html">Back to Website</a></p>
 </main>
 
-<footer>
-  © 2026 WA Construction Official. All Rights Reserved.
-</footer>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-document.getElementById("applicationForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  document.getElementById("message").textContent =
-    "Preview only. The secure database connection must be completed before applications can be submitted.";
+const firebaseConfig = {
+ apiKey: "AIzaSyCBNaOvOhvZIzpz5F3O-juWyBHOM9hT34o",
+ authDomain: "wa-construction-workers.firebaseapp.com",
+ projectId: "wa-construction-workers",
+ storageBucket: "wa-construction-workers.firebasestorage.app",
+ messagingSenderId: "119559042789",
+ appId: "1:119559042789:web:1f42dac9d58b736e26860c",
+ measurementId: "G-7KLFTCETG1"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const form = document.getElementById("applicationForm");
+const button = document.getElementById("submitBtn");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async function(e){
+ e.preventDefault();
+ if(!form.reportValidity()) return;
+
+ button.disabled = true;
+ button.textContent = "SUBMITTING...";
+ result.style.display = "none";
+
+ const data = Object.fromEntries(new FormData(form).entries());
+
+ data.fullName = data.fullName.trim();
+ data.contactNumber = data.contactNumber.trim();
+ data.address = data.address.trim();
+ data.email = data.email.trim();
+ data.status = "Pending";
+ data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+
+ try {
+  const ref = await db.collection("workerApplications").add(data);
+  result.className = "success";
+  result.textContent = "Application submitted successfully! Reference number: " + ref.id;
+  result.style.display = "block";
+  form.reset();
+ } catch(error) {
+  result.className = "error";
+  result.textContent = "Submission failed. Please try again later. Details: " + error.message;
+  result.style.display = "block";
+ } finally {
+  button.disabled = false;
+  button.textContent = "SUBMIT APPLICATION";
+ }
 });
 </script>
 </body>
